@@ -83,7 +83,11 @@ func test_apply_ops_line_emits_all_ops_signals_and_kicks_bound_players() -> void
 
 func test_apply_ops_line_screenshot_headless_does_not_crash() -> void:
 	var ac := Engine.get_singleton("Anticheat")
-	watch_signals(ac)
+	var seen: Array = []
+	var cb := func(ev: String, pid: String, data: Dictionary) -> void:
+		seen.append(ev)
+	ac.ops_action.connect(cb)
 	ac.apply_ops_line("{\"event\":\"Screenshot\",\"player_id\":\"bob\"}")
 	ac.apply_ops_line("{\"event\":\"ScreenshotBack\",\"player_id\":\"bob\"}")
-	assert_signal_emit_count(ac, "ops_action", 2)
+	ac.ops_action.disconnect(cb)
+	assert_eq(seen.size(), 2)
