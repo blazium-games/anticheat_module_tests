@@ -1,5 +1,25 @@
 # anticheat_module_tests
 
+<p align="center"><img src=".github/readme/card.png" width="100%" alt="Anticheat module tests for Blazium Engine"></p>
+
+**Anticheat:** Loads first-party anticheat runtimes that sit next to the executable, checks their ed25519 signatures and forwards ticks.
+
+Main classes: `Anticheat`.
+
+## Watch it run
+
+<a href="https://github.com/blazium-games/blazium-assets/blob/main/Marketing/Videos/modules/module-anticheat-walkthrough.mp4"><img src=".github/readme/results.png" width="100%" alt="The Anticheat tests running on Blazium 0.9.83"></a>
+
+Recorded on 2026-12-19 with the released Blazium 0.9.83 editor for Windows (Godot 4.8 line): **8 tests, 64 checks, none failing.** [Watch the walkthrough](https://github.com/blazium-games/blazium-assets/blob/main/Marketing/Videos/modules/module-anticheat-walkthrough.mp4) (27 s). It shows the test files, the code of one test and the real run, with nothing typed by hand.
+
+Run the same tests yourself from this folder:
+
+```bash
+blazium --headless --editor --path . -s run_tests.gd
+```
+
+`--editor` is needed because the module registers editor-only classes.
+
 Autowork test suite for the Blazium `anticheat` module.
 
 ## Supported Engine Branches
